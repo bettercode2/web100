@@ -1,0 +1,47 @@
+[
+    {
+        "card": "4096 7501 4325 5443",
+        "valid": "06 \/ 31",
+        "cvv": "312",
+        "type": "Credit",
+        "brand": "Visa",
+        "bank": "Pt Bank Hsbc Indonesia",
+        "kota": "Jakarta"
+    },
+    {
+        "card": "5260 5120 4958 9912",
+        "valid": "12 \/ 28",
+        "cvv": "418",
+        "type": "Debit",
+        "brand": "Mastercard",
+        "bank": "Pt. Bank Central Asia, Tbk.",
+        "kota": "Jakarta"
+    },
+    {
+        "card": "4140 0941 7220 4139",
+        "valid": "10 \/ 30",
+        "cvv": "901",
+        "type": "Credit",
+        "brand": "Visa",
+        "bank": "Pt Bank Uob Indonesia",
+        "kota": "Jakarta"
+    },
+    {
+        "card": "4799 3111 0273 3803",
+        "valid": "07\/31",
+        "cvv": "414",
+        "type": "Credit",
+        "brand": "Visa",
+        "bank": "Pt Bank Mandiri (Persero) Tbk",
+        "kota": "Jakarta"
+    },
+    {
+        "card": "5426 4009 0009 1056",
+        "valid": "12\/26",
+        "cvv": "885",
+        "type": "Credit",
+        "brand": "Mastercard",
+        "bank": "Pt. Bank Negara Indonesia (Persero) Tbk.",
+        "kota": "Unknown"
+    }
+]

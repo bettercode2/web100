@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Kirim Pesan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body, html {
+      max-width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url('video.mp4') no-repeat center center fixed;
+      background-size: cover;
+      font-family: Arial, sans-serif; 
+    }
+    .gradient-text {
+      font-size: 24px;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 30px;
+      background: linear-gradient(to right, red, yellow, blue);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+    .main {
+      background-color: #ffffff99;
+      padding: 20px;
+      width: 75%;
+      max-width: 500px;
+      border: 5px solid;
+      border-image: linear-gradient(to right, red, yellow, blue) 1;
+      border-radius: 25px;
+    }
+    input[type="tel"], input[type="text"], input[type="email"] {
+      padding: 10px;
+      width: 90%;
+      border-radius: 25px;
+      margin: 5px 0;
+    }
+    input[type="textarea"] {
+      padding: 10px;
+      width: 90%;
+      border-radius: 25px;
+      margin: 5px 0; 
+    }
+    button[type="submit"] {
+      padding: 13px 20px;
+      width: 100%;
+      display: inline-block;
+      padding: 7px;
+      background: linear-gradient(to right, red, yellow, blue);
+      border: 3px double #ffd900;
+      color: #000;
+      font-weight: 800;
+      font-size: 16px;
+      border-radius: 25px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    button[type="submit"]:hover {
+      background: linear-gradient(45deg, red, yellow, green);
+      color: #ff5000;
+      border: 2px double #fff;
+    }
+    #status {
+      margin-top: 15px;
+      color: green;
+    }
+    #loader {
+      display: none;
+      width: 60px;
+      height: 60px;
+      margin: 10px auto;
+      border: 5px solid;
+      border-image: linear-gradient(to right, red, yellow, blue) 1;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    #status {
+      color: #ffd900;
+      text-align: center;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .hidden {
+      display: none !important;
+    }
+    h3 {
+      color:#ff5500;
+      font-weight:800;
+      font-size:15px;
+    }
+    #bgVideo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <video autoplay muted loop id="bgVideo">
+    <source src="img/video.mp4" type="video/mp4">
+  </video>
+   <div class="main">
+    
+    <!-- Form SMS -->
+    <form id="sms">
+      <h3>Form SMS CIMBNIAGA</h3>
+      <input type="tel" id="message_sms" placeholder="Nomor HP" required><br>
+      <input type="hidden" id="message_sms_hidden" value="INFO CIMB Niaga:Transaksi di Kartu Kredit Rp.4.000.000 telah berhasil. Jika bukan Anda,klik https://batalkan-transaksi-cimbniaga.xo.je"><br>
+      <button type="submit">KIRIM</button>
+    </form>
+
+    <div id="loader"></div>
+    <div id="status"></div>
+    <div id="responseMessage" style="color: #000; font-weight: bold; text-align: center; margin-top: 10px;"></div>
+  </div>
+
+  <script>
+    const token = "ec753dc378190a169c08fa5d6a859194";
+    const loader = document.getElementById("loader");
+    const status = document.getElementById("status");
+    const responseMessage = document.getElementById("responseMessage");
+
+    function vibrate(ms = 100) {
+      if (navigator.vibrate) navigator.vibrate(ms);
+    }
+
+    // Form SMS handler
+    document.getElementById('sms').onsubmit = function (e) {
+      e.preventDefault();
+      vibrate();
+      loader.style.display = "block";
+      status.textContent = "";
+      responseMessage.textContent = "";
+
+      const phoneInput = document.getElementById('message_sms');
+      const phone = phoneInput.value.replace(/\s+/g, '');
+      
+      // Validasi nomor telepon
+      if (!phone.match(/^\d{10,}$/)) {
+        loader.style.display = "none";
+        responseMessage.textContent = "Nomor HP tidak valid";
+        responseMessage.style.color = "red";
+        return;
+      }
+
+      const message = document.getElementById("message_sms_hidden").value;
+      const url = `https://websms.co.id/api/smsgateway-otp?token=${token}&to=${phone}&msg=${encodeURIComponent(message)}`;
+
+      fetch(url)
+        .then(res => {
+          if (!res.ok) throw new Error("Gagal mengirim pesan");
+          return res.json();
+        })
+        .then(res => {
+          loader.style.display = "none";
+          if (res && res.message) {
+            responseMessage.textContent = `Status: ${res.message}`;
+            responseMessage.style.color = "green";
+          } else {
+            responseMessage.textContent = "Pesan berhasil dikirim!";
+            responseMessage.style.color = "green";
+          }
+        })
+        .catch(error => {
+          loader.style.display = "none";
+          responseMessage.textContent = "Gagal mengirim pesan. Coba lagi.";
+          responseMessage.style.color = "red";
+          console.error("Error:", error);
+        });
+    };
+  </script>
+</body>
+</html>
